@@ -1,0 +1,1 @@
+DBM supports the following commands. Several Global Flags are supported too. The documentation can also be inspected by running `dbm` from the command line.
