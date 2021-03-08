@@ -2,7 +2,7 @@
 
 ## Input Definitions
 The format of a dependency takes the following form:
-```ini
+```
 DBM_<IDENTIFIER>_VERSION=<MAJOR>[.MINOR][.PATCH][EXTENSION]
 DBM_<IDENTIFIER>_VERSION=[{http|https}]<PROVIDER>[/r]/<OWNER>/<REPO> [{v|V}]<MAJOR>[.MINOR][.PATCH][EXTENSION]
 ```
