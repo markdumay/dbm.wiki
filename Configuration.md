@@ -1,4 +1,4 @@
-**DBM** supports several advanced settings through a `dbm.ini` file. An example `sample.ini` is available in the git [repository][repository].
+**DBM** supports several advanced settings through a `dbm.ini` file. An example `sample.ini` is available in the git [repository](https://github.com/markdumay/dbm).
 
 | Variable              | Required | Example                   | Description |
 |-----------------------|----------|---------------------------|-------------|
