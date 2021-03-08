@@ -1,4 +1,4 @@
-**DBM** supports custom variables in addition to the predefined variables described in the previous section. Any variable starting with the prefix `DBM_` within the `dbm.ini` file is exported to be used by any of the *dbm* commands `build`, `deploy`, `down`, `up`, and `stop`.
+**DBM** supports custom variables in addition to the predefined variables of the [configuration](#https://github.com/markdumay/dbm/wiki/Configuration) file. Any variable starting with the prefix `DBM_` within the `dbm.ini` file is exported to be used by any of the *dbm* commands `build`, `deploy`, `down`, `up`, and `stop`.
 
 For example, the following pseudo code uses the variables `UID` and `GID` to add a non-root user to the Docker image.
 
