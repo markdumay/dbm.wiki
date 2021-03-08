@@ -1,7 +1,7 @@
 * [How do I integrate DBM into my GitHub workflows?](#how-do-i-integrate-dbm-into-my-github-workflows)
 * [Why did you create this repository?](#why-did-you-create-this-repository)
 * [Why do my containers start with the prefix 't_' or 'tmp_' instead of the repository name?](#why-do-my-containers-start-with-the-prefix-t_-or-tmp_-instead-of-the-repository-name)
-* Why would I want to track dependencies?
+* [Why would I want to track dependencies?](#why-would-i-want-to-track-dependencies)
 
 ## How do I integrate DBM into my GitHub workflows?
 Using DBM from within a GitHub workflow is no different than using it from the command line. The repository [restic-unattended](https://github.com/markdumay/restic-unattended) contains examples for testing the [building of development and production images](https://github.com/markdumay/restic-unattended/blob/main/.github/workflows/docker.yml), [checking for dependency upgrades](https://github.com/markdumay/restic-unattended/blob/main/.github/workflows/check.yml), and automated [pushing of images to Docker Hub](https://github.com/markdumay/restic-unattended/blob/main/.github/workflows/push.yml). If DBM is added as submodule to your repository, be sure to checkout the repository files recursively though.
