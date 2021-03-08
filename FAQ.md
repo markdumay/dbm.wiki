@@ -1,4 +1,4 @@
-* How do I integrate DBM into my GitHub workflows?
+* [How do I integrate DBM into my GitHub workflows?](#how-do-i-integrate-dbm-into-my-github-workflows)
 * [Why did you create this repository?](#why-did-you-create-this-repository)
 * [Why do my containers start with the prefix 't_' or 'tmp_' instead of the repository name?](#why-do-my-containers-start-with-the-prefix-t_-or-tmp_-instead-of-the-repository-name)
 
