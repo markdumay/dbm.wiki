@@ -2,13 +2,13 @@
 
 ## Input Definitions
 The format of a dependency takes the following form:
-```
+```ini
 DBM_<IDENTIFIER>_VERSION=<MAJOR>[.MINOR][.PATCH][EXTENSION]
 DBM_<IDENTIFIER>_VERSION=[{http|https}]<PROVIDER>[/r]/<OWNER>/<REPO> [{v|V}]<MAJOR>[.MINOR][.PATCH][EXTENSION]
 ```
 
 The following dependency definitions are all valid examples.
-```
+```ini
 DBM_GOLANG_VERSION=https://hub.docker.com/_/golang 1.16-buster
 DBM_ALPINE_GIT_VERSION=https://hub.docker.com/r/alpine/git v2.30
 DBM_RESTIC_VERSION=github.com/restic/restic 0.12.0 # this is a comment
