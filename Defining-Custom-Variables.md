@@ -2,7 +2,7 @@
 
 For example, the following pseudo code uses the variables `UID` and `GID` to add a non-root user to the Docker image.
 
-1. Use the prefix `DBM_` to define custom variables in **dbm.ini**
+1. Use the prefix `DBM_` to define custom variables in `dbm.ini`
 ```
 [...]
 DBM_BUILD_UID=1234
@@ -10,7 +10,7 @@ DBM_BUILD_GID=1234
 DBM_BUILD_USER=myuser
 ```
 
-2. Expose the custom variables as build arguments in **docker-compose.yml** (removing the `DBM_` prefix)
+2. Expose the custom variables as build arguments in `docker-compose.yml` (removing the `DBM_` prefix)
 ```
 version: "3.7"
 
@@ -26,7 +26,7 @@ services:
         BUILD_USER: "${BUILD_USER}"
 ```
 
-3. Define the build arguments with default values in **Dockerfile**
+3. Define the build arguments with default values in `Dockerfile`
 ```
 ARG BUILD_UID=1001
 ARG BUILD_GID=1001
