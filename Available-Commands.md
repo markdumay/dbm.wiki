@@ -1,4 +1,4 @@
-DBM supports the following commands. The documentation can also be inspected by running `dbm` from the command line.
+**DBM** supports the following commands. The documentation can also be inspected by running `dbm` from the command line.
 
 * [Prod](#Prod)
 * [Dev](#Dev)
@@ -6,7 +6,7 @@ DBM supports the following commands. The documentation can also be inspected by 
 * [Version](#Version)
 
 ## Prod
-Instructs DBM to target a production version of the image(s) or service(s).
+Instructs **DBM** to target a production version of the image(s) or service(s).
 
 ```console
 Usage:
@@ -34,7 +34,7 @@ Options:
 ```
 
 ## Dev
-Instructs DBM to target a development version of the image(s) or service(s).
+Instructs **DBM** to target a development version of the image(s) or service(s).
 
 ```console
 Usage:
@@ -65,4 +65,4 @@ Options:
 Checks for potential upgrades of the dependencies defined in `dbm.ini`. Supported repository providers are [GitHub](https://github.com) and [Docker Hub](https://hub.docker.com).
 
 ## Version
-Displays the current version of DBM.
+Displays the current version of **DBM**.
