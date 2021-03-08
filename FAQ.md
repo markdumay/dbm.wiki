@@ -7,7 +7,7 @@ Using DBM from within a GitHub workflow is no different than using it from the c
 
 ```yml
 jobs:
-  job:
+  <job>:
     runs-on: ubuntu-20.04
     steps:
       - name: Checkout
