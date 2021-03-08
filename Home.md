@@ -1,1 +1,1 @@
-Welcome to the dbm wiki!
+Docker Build Manager (DBM) is a helper utility to simplify the development of custom Docker images. It includes versioning support, the definition of development and production images, and simplified commands to run images in detached or terminal mode. The repository also contains a script to harden a standard Linux Alpine base image. DBM uses Docker Compose under the hood.
