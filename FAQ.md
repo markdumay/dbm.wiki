@@ -1,5 +1,5 @@
-* Why did you create this repository?
-* [Why do my containers start with the prefix 't_' or 'tmp_' instead of the repository name?](https://github.com/markdumay/dbm/wiki/FAQ#why-do-my-containers-start-with-the-prefix-t_-or-tmp_-instead-of-the-repository-name)
+* [Why did you create this repository?](#why-did-you-create-this-repository)
+* [Why do my containers start with the prefix 't_' or 'tmp_' instead of the repository name?](#why-do-my-containers-start-with-the-prefix-t_-or-tmp_-instead-of-the-repository-name)
 
 ## Why did you create this repository?
 I have been using Docker Compose intensively during the development and testing of my own Docker images. Moving from development images to production images lead me to define separate Docker Compose configuration files for each environment. Using multiple `-f` flags for each iteration and test run soon became a tedious job. **DBM** was built to simplify the commands needed for each development and test iteration. Its features were soon expanded when using the utility from within GitHub workflows, to further automate the deployment of images and checking of dependencies.
