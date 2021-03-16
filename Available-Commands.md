@@ -13,9 +13,9 @@
 ## build
 Build generates a consolidated Docker Compose file for the targeted environment and builds the specified image(s). The build target is a mandatory argument and can be either 'dev' (development) or 'prod' (production). By default, images are registered locally and support the architecture (CPU and OS) of the host only.
 
-Provide the '--push' and '--platforms' flags to trigger a multi-architecture build instead of a regular build. The resulting image(s) are pushed to a central Docker registry (typically docker.io). The build command invokes Docker buildx, which needs to be enabled on the host (and is currently an experimental Docker feature).
+Provide the `--push` and `--platforms` flags to trigger a multi-architecture build instead of a regular build. The resulting image(s) are pushed to a central Docker registry (typically `docker.io`). The build command invokes Docker buildx, which needs to be enabled on the host (and is currently an experimental Docker feature).
 
-The images follow the naming scheme defined in the docker-compose.yml files. DBM sets the BUILD_VERSION and IMAGE_SUFFIX environment variables, which can be used to parameterize the individual image names. The BUILD_VERSION is retrieved from the VERSION file in the source repository. IMAGE_SUFFIX is set to '-debug' when targeting a development environment. Use the '--tag' flag to override this
+The images follow the naming scheme defined in the `docker-compose.yml` files. **DBM** sets the `BUILD_VERSION` and `IMAGE_SUFFIX` environment variables, which can be used to parameterize the individual image names. The `BUILD_VERSION` is retrieved from the `VERSION` file in the source repository. `IMAGE_SUFFIX` is set to `-debug` when targeting a development environment. Use the `--tag` flag to override this
 behavior.
 
 ```console
@@ -42,7 +42,7 @@ Global Flags:
 ```
 
 ## check
-Check validates if any upgrades are available for the dependencies defined in the dbm.ini file, if both the source repository and version are specified. Currently supported source repositories are 'hub.docker.com' and 'github.com'. The version string needs to adhere to semantic versioning standards, with MAJOR.MINOR as required fields and PATCH optional. The prefix 'v' is also optional.
+Check validates if any upgrades are available for the dependencies defined in the `dbm.ini` file, if both the source repository and version are specified. Currently supported source repositories are 'hub.docker.com' and 'github.com'. The version string needs to adhere to semantic versioning standards, with `MAJOR.MINOR` as required fields and `PATCH` optional. The prefix `v` is also optional.
 
 ```console
 Usage:
@@ -166,7 +166,7 @@ Global Flags:
 ```
 
 ## version
-Version displays the current version of DBM.
+Version displays the current version of **DBM**.
 
 ```console
 Usage:
