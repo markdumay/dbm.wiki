@@ -32,4 +32,4 @@ services:
 ## Why would I want to track dependencies?
 Many code examples simply omit any tags and implicitly use the `latest` tag by default. Although this works for prototyping, it is not a recommended practice when using images in production. Especially when debugging an issue it is important to be able to inspect the exact configuration and the precise source files used. By defining the dependencies and their version, you can pinpoint the exact (base) images and source code repositories used for a specific Docker image. Embedding the command `dbm check` into your CI/CD workflow allows you to automatically detect if any newer versions are available. 
 
-> Please be aware that existing tags can be modified by the repository owner (the tag `latest` is a good example). To really pin the (base) images, use the hash version instead of a version tag.
+> Please be aware that existing tags can be modified by the repository owner (the tag `latest` is a good example) any time. To really pin the (base) images, use the hash version instead of a version tag.
