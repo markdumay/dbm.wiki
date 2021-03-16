@@ -40,3 +40,75 @@ Flags:
 Global Flags:
   -h, --help                  Help for the build command
 ```
+
+## check
+Check validates if any upgrades are available for the dependencies defined in the dbm.ini file, if both the source repository and version are specified. Currently supported source repositories are 'hub.docker.com' and 'github.com'. The version string needs to adhere to semantic versioning standards, with MAJOR.MINOR as required fields and PATCH optional. The prefix 'v' is also optional.
+
+```console
+Usage:
+  dbm check [flags]
+
+Examples:
+  dbm check
+  Check for dependency upgrades and display the findings
+
+Global Flags:
+  -h, --help                  Help for the check command
+```
+
+## config
+Config generates a consolidated Docker Compose file for the targeted environment and writes the output to a specified file.
+
+```console
+Usage:
+  dbm config <dev|prod> <output> [flags]
+
+Examples:
+  dbm config dev output.yml
+  Generate output.yml using docker-compose.yml and docker-compose.dev.yml
+
+  dbm config prod output.yml
+  Generate output.yml using docker-compose.yml and docker-compose.prod.yml
+
+Global Flags:
+  -h, --help                  Help for the config command
+```
+
+## deploy
+Deploy generates a consolidated Docker Compose file for the targeted environment and deploys the defined services as a Docker Stack. The referenced images need to be available either locally or remotely. Build the images prior to the deploy operation if needed.
+
+```console
+Usage:
+  dbm deploy <dev|prod> [flags] [service...]
+
+Examples:
+  dbm deploy dev
+  Deploy development images as Docker Stack services
+
+  dbm deploy prod
+  Deploy production images as Docker Stack services
+
+Global Flags:
+  -h, --help                  Help for the deploy command
+```
+
+## down
+Down stops the execution of running Docker containers for the targeted environment. Once stopped, the container and related networks are
+removed. The referenced image(s) are untouched. It does not stop or remove deployed Docker Stack services.
+
+```console
+Usage:
+  dbm stop <dev|prod> [flags] [service...]
+
+Examples:
+  dbm down dev
+  Stops and removes all containers and networks associated with the
+  development environment
+ 
+  dbm down prod myservice
+  Stops and removes the container and network(s) identified by
+  'myservice' associated with the production environment
+ 
+Global Flags:
+  -h, --help                  Help for the stop command
+```
