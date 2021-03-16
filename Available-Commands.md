@@ -42,7 +42,7 @@ Global Flags:
 ```
 
 ## check
-Check validates if any upgrades are available for the dependencies defined in the `dbm.ini` file, if both the source repository and version are specified. Currently supported source repositories are 'hub.docker.com' and 'github.com'. The version string needs to adhere to semantic versioning standards, with `MAJOR.MINOR` as required fields and `PATCH` optional. The prefix `v` is also optional.
+Check validates if any upgrades are available for the dependencies defined in the `dbm.ini` file, if both the source repository and version are specified. Currently supported source repositories are `hub.docker.com` and `github.com`. The version string needs to adhere to semantic versioning standards, with `MAJOR.MINOR` as required fields and `PATCH` optional. The prefix `v` is also optional.
 
 ```console
 Usage:
