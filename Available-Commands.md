@@ -112,3 +112,66 @@ Examples:
 Global Flags:
   -h, --help                  Help for the stop command
 ```
+
+## info
+Info displays the current system information.
+
+```console
+Usage:
+  dbm info [flags]
+
+Global Flags:
+  -h, --help                  Help for the info command
+```
+
+## stop
+Stop pauses the execution of running Docker containers for the targeted environment. It does not stop or remove deployed Docker Stack services.
+
+```console
+Usage:
+  dbm stop <dev|prod> [flags] [service...]
+
+Examples:
+  dbm stop dev
+  Stops all containers associated with the development environment
+ 
+  dbm stop prod myservice
+  Stops the production container identified by 'myservice'
+ 
+Global Flags:
+  -h, --help                  Help for the stop command
+```
+
+## up
+Up initiates and starts the containers for the targeted environment. The referenced images need to be available either locally or remotely. Build the images prior to the up operation if needed.
+
+```console
+Usage:
+  dbm up <dev|prod> [flags] [service...]
+
+Examples:
+  dbm up dev
+  Starts all development containers and networks
+ 
+  dbm up prod myservice
+  Starts the production container and network(s) identified by 'myservice'
+ 
+Flags:
+  -d, --detached              Run in detached mode
+  -t, --terminal              Start terminal (if supported by image)
+      --shell                 Shell to invoke for terminal (defaults to 'sh')
+
+Global Flags:
+  -h, --help                  Help for the up command
+```
+
+## version
+Version displays the current version of DBM.
+
+```console
+Usage:
+  dbm version [flags]
+
+Global Flags:
+  -h, --help                  Help for the version command
+```
