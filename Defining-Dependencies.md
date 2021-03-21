@@ -30,12 +30,12 @@ Invoking the command `check` scans all dependencies for potential version update
 ## Using tags in images
 **DBM** exports all valid dependencies as environment variables, excluding the prefix `DBM_`. For example, the dependency `DBM_ALPINE_VERSION` is exported as the environment variable `ALPINE_VERSION` with version `3.12.2`. The following modifications are needed to use this version tag
 
-### Define the dependency in `dbm.ini`
+1. Define the dependency in `dbm.ini`
 ```ini
 DBM_ALPINE_VERSION=hub.docker.com/_/alpine 3.13.2
 ```
 
-### Include the version tag as build argument in `docker-compose.dev.yml` and `docker-compose.prod.yml`
+2. Include the version tag as build argument in `docker-compose.dev.yml` and `docker-compose.prod.yml`
 Update the `<service-name>` and `<test|prod>` build target as needed.
 ```yml
 services:
@@ -48,7 +48,7 @@ services:
         ALPINE_VERSION: "${ALPINE_VERSION}"
 ```
 
-### Include the version tag as build argument in `Dockerfile`
+3. Include the version tag as build argument in `Dockerfile`
 The variable `"${ALPINE_VERSION?version}"` instructs Docker to treat `ALPINE_VERSION` as a mandatory value, and to terminate the build in case it's missing. It will return an error message showing `version` is undefined.
 ```Dockerfile
 ARG ALPINE_VERSION
