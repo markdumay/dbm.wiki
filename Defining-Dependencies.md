@@ -28,7 +28,7 @@ The following *version strings* are examples of valid or invalid inputs:
 Invoking the command `check` scans all dependencies for potential version updates. See the [check](https://github.com/markdumay/dbm/wiki/Available-Commands#check) command documentation for more details.
 
 ## Using tags in images
-**DBM** exports all valid dependencies as environment variables, excluding the prefix `DBM_`. For example, the dependency `DBM_ALPINE_VERSION` is exported as the environment variable `ALPINE_VERSION` with version `3.12.2`. The following modifications are needed to use this version tag
+**DBM** exports all valid dependencies as environment variables, without the prefix `DBM_`. For example, the dependency `DBM_ALPINE_VERSION` is exported as the environment variable `ALPINE_VERSION`. The value captures the literal value defined in `dbm.ini`, for example `3.12.2`. The following three modifications are needed to use this version tag in an image build.
 
 1. Define the dependency in `dbm.ini`
 ```ini
