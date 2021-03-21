@@ -51,7 +51,7 @@ services:
 
 **3. Include the version tag as build argument in `Dockerfile`**
 
-The variable `"${ALPINE_VERSION?version}"` instructs Docker to treat `ALPINE_VERSION` as a mandatory value, and to terminate the build in case it's missing. It will return an error message showing `version` is undefined.
+The variable `"${ALPINE_VERSION?version}"` instructs Docker to treat `ALPINE_VERSION` as a mandatory value and to terminate the build in case it is missing. It will return an error message showing `version` is undefined.
 ```Dockerfile
 ARG ALPINE_VERSION
 FROM alpine:"${ALPINE_VERSION?version}"
