@@ -23,11 +23,34 @@ The following *version strings* are examples of valid or invalid inputs:
 | `alpine3.13`             | Invalid | Starts with `EXTENSION='alpine'` instead of `MAJOR` |
 | `windowsservercore-1809` | Invalid | Starts with `EXTENSION='windowsservercore'` instead of `MAJOR` |
 
-## Potential Outcomes of Check Command
-Invoking the command `check` scans all dependencies for potential version updates. The outcome for each dependency can be one of the following:
 
-* **No repository link, skipping** - The dependency does not specify a repository, e.g. `DBM_ALPINE_VERSION=3.12`.
-* **Malformed, skipping** - At least one of the mandatory arguments `PROVIDER`, `OWNER`, `REPO`, or `MAJOR` is missing. For example, in the dependency `DBM_RESTIC_VERSION=github.com/restic 0.12.0` the `REPO` is missing.
-* **Provider not supported, skipping** - The specified provider is not supported, currently only `github.com` and `hub.docker.com` are supported. For example. `DBM_YAML_VERSION=gopkg.in/yaml.v2 v2.4.0` refers to the unsupported provider `gopkg.in`.
-* **No tags found, skipping** - The repository did not return any tags matching the (optional) extension. Ensure the `OWNER` and `REPO` are correct.
-* **Different version found** - The repository returned a different version as latest (which might be newer). It is recommended to verify the available release and to update the dependency version as required.
+## Identifying upgrades
+Invoking the command `check` scans all dependencies for potential version updates. See the [check](https://github.com/markdumay/dbm/wiki/Available-Commands#check) command documentation for more details.
+
+## Using tags in images
+**DBM** exports all valid dependencies as environment variables, excluding the prefix `DBM_`. For example, the dependency `DBM_ALPINE_VERSION` is exported as the environment variable `ALPINE_VERSION` with version `3.12.2`. The following modifications are needed to use this version tag
+
+### Define the dependency in `dbm.ini`
+```ini
+DBM_ALPINE_VERSION=hub.docker.com/_/alpine 3.13.2
+```
+
+### Include the version tag as build argument in `docker-compose.dev.yml` and `docker-compose.prod.yml`
+Update the `<service-name>` and `<test|prod>` build target as needed.
+```yml
+services:
+  <service-name>:
+    build:
+      dockerfile: Dockerfile
+      context: .
+      args:
+        BUILD_TARGET: <test|prod>
+        ALPINE_VERSION: "${ALPINE_VERSION}"
+```
+
+### Include the version tag as build argument in `Dockerfile`
+The variable `"${ALPINE_VERSION?version}"` instructs Docker to treat `ALPINE_VERSION` as a mandatory value, and to terminate the build in case it's missing. It will return an error message showing `version` is undefined.
+```Dockerfile
+ARG ALPINE_VERSION
+FROM alpine:"${ALPINE_VERSION?version}"
+```
