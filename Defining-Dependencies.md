@@ -37,6 +37,7 @@ DBM_ALPINE_VERSION=hub.docker.com/_/alpine 3.13.2
 ```
 
 **2. Include the version tag as build argument in `docker-compose.dev.yml` and `docker-compose.prod.yml`**
+
 The argument `ALPINE_VERSION: "${ALPINE_VERSION}"` exposes `ALPINE_VERSION` as build argument. Update the `<service-name>` and `<test|prod>` build target in below Docker Compose configuration as needed.
 ```yml
 services:
