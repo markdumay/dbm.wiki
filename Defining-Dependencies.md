@@ -59,7 +59,7 @@ FROM alpine:"${ALPINE_VERSION?version}"
 ```
 
 ## Using digests in build files
-Similarly to the version information, DBM also exports the digest of a dependency. For example, the digest of the dependency `DBM_ALPINE_VERSION` is exported as the environment variable `ALPINE_DIGEST`. Its value is retrieved from the local digest file `dbm.digest` and looks similar to `sha256:a75afd8b57e7f34e4dad8d65e2c7ba2e1975c795ce1ee22fa34f8cf46f96a3be`. Be sure to run `dbm check` to retrieve the initial values, following the principle of *trust on first use*. Modify the base `docker-compose.yml` file as follows.
+Similarly to the version information, DBM also exports the digest of a dependency. For example, the digest of the dependency `DBM_ALPINE_VERSION` is exported as the environment variable `ALPINE_DIGEST`. Its value is retrieved from the local digest file `dbm.digest` and looks similar to `sha256:a75afd8...`. Be sure to run `dbm check` to retrieve the initial values, following the principle of *trust on first use*. Modify the base `docker-compose.yml` file as follows.
 
 ```yml
 version: "3.7"
