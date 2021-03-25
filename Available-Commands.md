@@ -70,28 +70,6 @@ Invoking the command `check` scans all dependencies for potential version update
 * **Different digest found** - The local digest does not match the remote digest.
 * **Different version found** - The repository returned a different version as latest (which might be newer). It is recommended to verify the available release and to update the dependency version as required.
 
-## generate
-Generate creates a consolidated Docker Compose file for the targeted environment and writes the output to a specified file.
-
-```console
-Usage:
-  dbm generate <dev|prod> <output> [flags]
-
-Examples:
-  dbm generate dev output.yml
-  Generate output.yml using docker-compose.yml and docker-compose.dev.yml
-
-  dbm generate prod output.yml
-  Generate output.yml using docker-compose.yml and docker-compose.prod.yml
-
-Flags:
-  --tag <tag>                 Image tag override
-
-Global Flags:
-      --config <file>         Config file to use (defaults to dbm.ini)
-  -h, --help                  Help for the generate command
-```
-
 ## deploy
 Deploy generates a consolidated Docker Compose file for the targeted environment and deploys the defined services as a Docker Stack. By convention, all services and networks defined in the specified Docker Compose file are deployed. The referenced images need to be available either locally or remotely. Build the images prior to the deploy operation if needed.
 
@@ -134,6 +112,28 @@ Examples:
 Global Flags:
       --config <file>         Config file to use (defaults to dbm.ini)
   -h, --help                  Help for the stop command
+```
+
+## generate
+Generate creates a consolidated Docker Compose file for the targeted environment and writes the output to a specified file.
+
+```console
+Usage:
+  dbm generate <dev|prod> <output> [flags]
+
+Examples:
+  dbm generate dev output.yml
+  Generate output.yml using docker-compose.yml and docker-compose.dev.yml
+
+  dbm generate prod output.yml
+  Generate output.yml using docker-compose.yml and docker-compose.prod.yml
+
+Flags:
+  --tag <tag>                 Image tag override
+
+Global Flags:
+      --config <file>         Config file to use (defaults to dbm.ini)
+  -h, --help                  Help for the generate command
 ```
 
 ## info
