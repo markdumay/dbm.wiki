@@ -2,10 +2,11 @@
 
 * [build](#build)
 * [check](#check)
-* [config](#config)
 * [deploy](#deploy)
 * [down](#down)
+* [generate](#generate)
 * [info](#info)
+* [remove](#remove)
 * [stop](#stop)
 * [up](#up)
 * [version](#version)
@@ -38,11 +39,14 @@ Flags:
   --tag <tag>                 Image tag override
 
 Global Flags:
+      --config <file>         Config file to use (defaults to dbm.ini)
   -h, --help                  Help for the build command
 ```
 
 ## check
 Check validates if any upgrades are available for the dependencies defined in the `dbm.ini` file, if both the source repository and version are specified. Currently supported source repositories are `hub.docker.com` and `github.com`. The version string needs to adhere to semantic versioning standards, with `MAJOR.MINOR` as required fields and `PATCH` optional. The prefix `v` is also optional.
+
+Next to the version information, the check commands also validates the digests of the defined dependencies. The digest retrieved from the repository or image source is compared to the locally stored digest (typically in the `dbm.digest` file). A warning is displayed if the two digests differ. If no local digest is available, the retrieved digest is appended to the local digest file. Obsolete local digests are removed.
 
 ```console
 Usage:
@@ -53,6 +57,7 @@ Examples:
   Check for dependency upgrades and display the findings
 
 Global Flags:
+      --config <file>         Config file to use (defaults to dbm.ini)
   -h, --help                  Help for the check command
 ```
 
@@ -62,32 +67,37 @@ Invoking the command `check` scans all dependencies for potential version update
 * **Malformed, skipping** - At least one of the mandatory arguments `PROVIDER`, `OWNER`, `REPO`, or `MAJOR` is missing. For example, in the dependency `DBM_RESTIC_VERSION=github.com/restic 0.12.0` the `REPO` is missing.
 * **Provider not supported, skipping** - The specified provider is not supported, currently only `github.com` and `hub.docker.com` are supported. For example. `DBM_YAML_VERSION=gopkg.in/yaml.v2 v2.4.0` refers to the unsupported provider `gopkg.in`.
 * **No tags found, skipping** - The repository did not return any tags matching the (optional) extension. Ensure the `OWNER` and `REPO` are correct.
+* **Different digest found** - The local digest does not match the remote digest.
 * **Different version found** - The repository returned a different version as latest (which might be newer). It is recommended to verify the available release and to update the dependency version as required.
 
-## config
-Config generates a consolidated Docker Compose file for the targeted environment and writes the output to a specified file.
+## generate
+Generate creates a consolidated Docker Compose file for the targeted environment and writes the output to a specified file.
 
 ```console
 Usage:
-  dbm config <dev|prod> <output> [flags]
+  dbm generate <dev|prod> <output> [flags]
 
 Examples:
-  dbm config dev output.yml
+  dbm generate dev output.yml
   Generate output.yml using docker-compose.yml and docker-compose.dev.yml
 
-  dbm config prod output.yml
+  dbm generate prod output.yml
   Generate output.yml using docker-compose.yml and docker-compose.prod.yml
 
+Flags:
+  --tag <tag>                 Image tag override
+
 Global Flags:
-  -h, --help                  Help for the config command
+      --config <file>         Config file to use (defaults to dbm.ini)
+  -h, --help                  Help for the generate command
 ```
 
 ## deploy
-Deploy generates a consolidated Docker Compose file for the targeted environment and deploys the defined services as a Docker Stack. The referenced images need to be available either locally or remotely. Build the images prior to the deploy operation if needed.
+Deploy generates a consolidated Docker Compose file for the targeted environment and deploys the defined services as a Docker Stack. By convention, all services and networks defined in the specified Docker Compose file are deployed. The referenced images need to be available either locally or remotely. Build the images prior to the deploy operation if needed.
 
 ```console
 Usage:
-  dbm deploy <dev|prod> [flags] [service...]
+  dbm deploy <dev|prod> [flags]
 
 Examples:
   dbm deploy dev
@@ -96,7 +106,11 @@ Examples:
   dbm deploy prod
   Deploy production images as Docker Stack services
 
+Flags:
+  --tag <tag>                 Image tag override
+
 Global Flags:
+      --config <file>         Config file to use (defaults to dbm.ini)
   -h, --help                  Help for the deploy command
 ```
 
@@ -118,6 +132,7 @@ Examples:
   'myservice' associated with the production environment
  
 Global Flags:
+      --config <file>         Config file to use (defaults to dbm.ini)
   -h, --help                  Help for the stop command
 ```
 
@@ -129,7 +144,27 @@ Usage:
   dbm info [flags]
 
 Global Flags:
+      --config <file>         Config file to use (defaults to dbm.ini)
   -h, --help                  Help for the info command
+```
+
+## remove
+Remove deletes a previously deployed Docker Stack for the targeted environment. By convention, all services and networks contained within the stack are removed (unless referenced externally). The remove commands waits for all deployed services and networks to be fully removed from the system.
+
+```console
+Usage:
+  dbm remove <dev|prod> [flags]
+
+Examples:
+  dbm remove dev
+  Remove all development services and networks within the Docker Stack
+
+  dbm remove prod
+  Remove all production services and networks within the Docker Stack
+
+Global Flags:
+      --config <file>         Config file to use (defaults to dbm.ini)
+  -h, --help                  Help for the remove command
 ```
 
 ## stop
@@ -147,6 +182,7 @@ Examples:
   Stops the production container identified by 'myservice'
  
 Global Flags:
+      --config <file>         Config file to use (defaults to dbm.ini)
   -h, --help                  Help for the stop command
 ```
 
@@ -170,6 +206,7 @@ Flags:
       --shell                 Shell to invoke for terminal (defaults to 'sh')
 
 Global Flags:
+      --config <file>         Config file to use (defaults to dbm.ini)
   -h, --help                  Help for the up command
 ```
 
@@ -181,5 +218,6 @@ Usage:
   dbm version [flags]
 
 Global Flags:
+      --config <file>         Config file to use (defaults to dbm.ini)
   -h, --help                  Help for the version command
 ```
