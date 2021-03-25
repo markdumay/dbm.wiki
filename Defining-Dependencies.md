@@ -1,4 +1,4 @@
-**DBM** supports versioning of dependencies. Dependencies are identified by the pattern `DBM_*_VERSION` as a variant to a custom variable. Invoking the command `check` scans all dependencies and verifies if a newer version is available in a repository. Currently supported repository providers are `github.com` and `hub.docker.com`. The algorithm expects a semantic versioning pattern, following the pattern `MAJOR.MINOR.PATCH` with a potential extension. The matching is not strict, as version strings consisting of only `MAJOR` or `MAJOR.MINOR` are also considered valid. A `v` or `V` prefix is optional. Dependencies are exported as environment variables in similar fashion to custom variables. The provider url is removed in this case.
+**DBM** supports versioning of dependencies. Dependencies are identified by the pattern `DBM_*_VERSION` as a variant to a custom variable. Invoking the command `check` scans all dependencies and verifies if a newer version is available in a repository. Currently supported repository providers are `github.com` and `hub.docker.com`. The algorithm expects a semantic versioning pattern, following the pattern `MAJOR.MINOR.PATCH` with a potential extension. The matching is not strict, as version strings consisting of only `MAJOR` or `MAJOR.MINOR` are also considered valid. A `v` or `V` prefix is optional. Dependencies are exported as environment variables in similar fashion to custom variables. The provider url is removed in this case. Next to versioning, **DBM** also tracks the digests of supported providers. This allows pinning of Docker images to a specific version.
 
 ## Input Definitions
 The format of a dependency takes the following form:
@@ -27,7 +27,7 @@ The following *version strings* are examples of valid or invalid inputs:
 ## Identifying upgrades
 Invoking the command `check` scans all dependencies for potential version updates. See the [check](https://github.com/markdumay/dbm/wiki/Available-Commands#check) command documentation for more details.
 
-## Using tags in images
+## Using tags in build files
 **DBM** exports all valid dependencies as environment variables, without the prefix `DBM_`. For example, the dependency `DBM_ALPINE_VERSION` is exported as the environment variable `ALPINE_VERSION`. The value captures the literal value defined in `dbm.ini`, for example `3.12.2`. The following three modifications are needed to use this version tag in an image build.
 
 **1. Define the dependency in `dbm.ini`**
@@ -56,4 +56,15 @@ The variable `"${ALPINE_VERSION?version}"` instructs Docker to treat `ALPINE_VER
 ```Dockerfile
 ARG ALPINE_VERSION
 FROM alpine:"${ALPINE_VERSION?version}"
+```
+
+## Using digests in build files
+Similarly to the version information, DBM also exports the digest of a dependency. For example, the dependency `DBM_ALPINE_VERSION` is exported as the environment variable `ALPINE_DIGEST`. Its value is retrieved from the local digest file `dbm.digest` and looks similar to `sha256:a75afd8b57e7f34e4dad8d65e2c7ba2e1975c795ce1ee22fa34f8cf46f96a3be`. Be sure to run `dbm check` to retrieve the initial values, following the principle of *trust on first use*. Modify the base `docker-compose.yml` file as follows.
+
+```yml
+version: "3.7"
+
+services:
+  alpine-test:
+    image: "alpine@${ALPINE_DIGEST}"
 ```
