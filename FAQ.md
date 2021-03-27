@@ -3,6 +3,7 @@
 * [Why do my containers start with the prefix 't_' or 'tmp_' instead of the repository name?](#why-do-my-containers-start-with-the-prefix-t_-or-tmp_-instead-of-the-repository-name)
 * [Why would I want to track dependencies?](#why-would-i-want-to-track-dependencies)
 * [What is this dbm.digest file?](#what-is-this-dbmdigest-file)
+* Should I check in the dbm.digest file to my Git repository?
 
 ## How do I integrate DBM into my GitHub workflows?
 Using DBM from within a GitHub workflow is no different than using it from the command line. The repository [restic-unattended](https://github.com/markdumay/restic-unattended) contains examples for testing the [building of development and production images](https://github.com/markdumay/restic-unattended/blob/main/.github/workflows/docker.yml), [checking for dependency upgrades](https://github.com/markdumay/restic-unattended/blob/main/.github/workflows/check.yml), and automated [pushing of images to Docker Hub](https://github.com/markdumay/restic-unattended/blob/main/.github/workflows/push.yml). If DBM is added as submodule to your repository, be sure to checkout the repository files recursively though.
@@ -36,4 +37,10 @@ Many code examples simply omit any tags and implicitly use the `latest` tag by d
 > Please be aware that existing tags can be modified by the repository owner (the `latest` tag is a good example) at any time. To really pin the (base) images, use the SHA digest instead of a version tag. The [Docker Documentation](https://docs.docker.com/engine/reference/commandline/pull/#pull-an-image-by-digest-immutable-identifier) contains more information.
 
 ## What is this 'dbm.digest' file?
-The `dbm.digest` file tracks the so-called digests of remote Docker images and GitHub repositories. This digest is a cryptographic hash that allows you to verify both the integrity and authenticity of an object. By design, Docker image tags (such as `latest`) are mutable, so there is no guarantee you are using the image you intended to use. Not only complicates this debugging, it also introduces the risk of a man-in-the-middle attack.
+The `dbm.digest` file tracks the so-called digests of remote Docker images and GitHub repositories. This digest is a cryptographic hash that allows you to verify both the integrity and authenticity of an object. By design, Docker image tags (such as `latest`) are mutable, so there is no guarantee you are using the image you intended to use. Not only complicates this debugging, it also introduces the risk of a man-in-the-middle attack. See this Wiki [article](https://github.com/markdumay/dbm/wiki/Defining-Dependencies) for more details. **DBM** retrieves and verifies the following types of digests:
+1. Regular Docker images - DBM uses the **image digest** stored in the Docker registry (e.g. Docker Hub).
+2. Multi-architecture Docker images - DBM uses the **repository digest** stored in the Docker registry (e.g. Docker Hub).
+3. Github Releases - DBM uses the *commit SHA* of a tagged release.
+
+## Should I check in the dbm.digest file to my Git repository?
+It is recommended to check in the `dbm.digest` file into your Git repository as well. **DBM** uses trust-on-first-use for digests. This implies that **DBM** will regenerate the `dbm.digest` file each time when the check command runs and no existing digest file is found. If you want to skip checking of digests altogether, you can run the command `dbm check --no-digest` instead.
